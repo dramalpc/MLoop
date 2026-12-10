@@ -1,0 +1,85 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MLoop · User guide</title><style>*{box-sizing:border-box}body{margin:0;background:#f3f7f5;color:#19332b;font:16px/1.7 system-ui,sans-serif}header{background:#12392e;color:#fff;padding:22px max(24px,calc((100vw - 900px)/2));display:flex;align-items:center;gap:16px}header img{width:56px;height:56px}header strong{font-size:24px;display:block}header small{color:#bce2d5}main{max-width:940px;margin:30px auto;padding:38px 48px;background:#fff;border:1px solid #dce5e0;border-radius:18px}h1{font-size:38px;margin:0}h2{margin:42px 0 14px;padding-top:12px;border-top:1px solid #dce5e0;font-size:24px}h3{font-size:18px}a{color:#0b7559}code{background:#eaf4ef;border-radius:4px;padding:2px 5px;overflow-wrap:anywhere}li{margin:8px 0}blockquote{background:#eff8f4;border-left:4px solid #177e62;padding:8px 18px}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid #dce5e0;padding:10px;text-align:left;vertical-align:top}th{background:#eaf4ef}nav{padding:16px 20px;background:#eff8f4;border-radius:12px;margin-bottom:30px}nav a{display:inline-block;margin:4px 14px 4px 0}footer{text-align:center;color:#64736c;padding:20px}@media(max-width:650px){main{margin:12px;padding:20px}h1{font-size:30px}table{font-size:12px}td,th{padding:6px}}</style></head><body><header><img src="icon-128.png" alt=""><div><strong>MLoop</strong><small>Amalyze Digital · User guide</small></div></header><main><nav aria-label="Contents"><strong>On this page</strong><br><a href="#1-what-can-i-use-mloop-for">1. What can I use MLoop for?</a><a href="#2-download-mloop">2. Download MLoop</a><a href="#3-install-mloop-in-chrome">3. Install MLoop in Chrome</a><a href="#4-start-using-mloop">4. Start using MLoop</a><a href="#5-stop-the-extension">5. Stop the extension</a><a href="#6-troubleshooting">6. Troubleshooting</a><a href="#7-update-or-uninstall">7. Update or uninstall</a><a href="#8-privacy-and-permissions">8. Privacy and permissions</a><a href="#about-amalyze-digital">About Amalyze Digital</a></nav><h1 id="mloop">MLoop</h1>
+<p><img alt="MLoop icon" src="icon-128.png" width="72" height="72"></p>
+<p><strong>Keep AI going.</strong> · Developed by Amalyze Digital</p>
+<p><a href="https://github.com/dramalpc/MLoop/archive/refs/heads/main.zip"><strong>Download MLoop (ZIP)</strong></a></p>
+<p>MLoop is a free, lightweight Chrome extension that automatically sends a message of your choice to an existing ChatGPT conversation at a time interval you choose. No coding or API key is needed. Desktop Chrome 120+ is required.</p>
+<h2 id="1-what-can-i-use-mloop-for">1. What can I use MLoop for?</h2>
+<ul>
+<li>Continue a long coding or debugging session without manually typing a follow-up every time.</li>
+<li>Ask ChatGPT to proceed with the next batch of a research, writing or study task.</li>
+<li>Send a periodic check-in prompt to a conversation you are supervising.</li>
+</ul>
+<p>For example, choose <code>Continue</code>, set the interval to 30 minutes and press <strong>Start</strong>. MLoop attempts to send the message every 30 minutes. If ChatGPT appears busy or you have an unsent draft, it skips that attempt and waits for the next scheduled interval. It does not check whether the overall task is finished.</p>
+<h2 id="2-download-mloop">2. Download MLoop</h2>
+<p><strong>Requirements:</strong> Desktop Google Chrome 120 or newer on Windows, macOS or Linux; an existing signed-in ChatGPT conversation at <code>chatgpt.com</code>. Mobile Chrome is not supported.</p>
+<ol>
+<li>Click <a href="https://github.com/dramalpc/MLoop/archive/refs/heads/main.zip">Download MLoop (ZIP)</a>.</li>
+<li>Alternatively, open the <a href="https://github.com/dramalpc/MLoop">official GitHub repository</a>, click the green <strong>Code</strong> button, then <strong>Download ZIP</strong>.</li>
+<li>Find the downloaded <code>MLoop-main.zip</code> in your Downloads folder.</li>
+</ol>
+<p>The repository archive is directly installable after extraction. MLoop is not currently distributed through the Chrome Web Store.</p>
+<h2 id="3-install-mloop-in-chrome">3. Install MLoop in Chrome</h2>
+<ol>
+<li><strong>Extract the ZIP.</strong> On Windows, right-click and choose <strong>Extract All</strong>. On macOS, double-click the ZIP. On Linux, right-click and choose <strong>Extract Here</strong> (wording varies).</li>
+<li>Move the extracted <code>MLoop-main</code> folder somewhere permanent, such as Documents. Open it and confirm that <code>manifest.json</code> is inside. Do not select the ZIP itself.</li>
+<li>Open Chrome. In the address bar, type <code>chrome://extensions</code> and press Enter.</li>
+<li>Turn on <strong>Developer mode</strong> in the top-right area.</li>
+<li>Click <strong>Load unpacked</strong>.</li>
+<li>Select the folder that directly contains <code>manifest.json</code>, then confirm the folder selection. MLoop should appear on the extensions page.</li>
+<li>Click Chrome's puzzle-piece <strong>Extensions</strong> icon, then click the pin next to <strong>MLoop</strong> so it stays visible on your toolbar.</li>
+<li>Refresh your ChatGPT tab if it was already open.</li>
+</ol>
+<p>Do not delete or move the installed folder afterward. Chrome loads the files from that folder. Install only a package you trust; unpacked extensions are not reviewed by the Chrome Web Store.</p>
+<p>Official Chrome reference: <a href="https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world#load-unpacked">Load an unpacked extension</a>.</p>
+<h2 id="4-start-using-mloop">4. Start using MLoop</h2>
+<ol>
+<li>Open <a href="https://chatgpt.com/">ChatGPT</a> and select an <strong>existing conversation</strong>. For a brand-new chat, send the first message yourself so it has its own conversation URL.</li>
+<li>Click the MLoop icon in Chrome's toolbar.</li>
+<li>In <strong>Message to send</strong>, type the follow-up text you want. The default is <code>Continue</code>.</li>
+<li>In <strong>Repeat every</strong>, select an interval. Available presets: 1, 5, 10, 15, 30, 45 minutes, 1 hour or 2 hours. Choose <strong>Custom interval…</strong> to enter any whole number from 1 to 1440 minutes.</li>
+<li>Press <strong>Start</strong>. The badge should show <strong>ON</strong>, and <strong>Next attempt</strong> should show the scheduled time.</li>
+<li>For your first test, use a harmless conversation and click <strong>Send now (test)</strong> while ChatGPT is idle. Check that your message actually appears in the conversation. This immediate test does not reset the periodic schedule.</li>
+<li>Close the popup if you like; keep Chrome and the selected conversation tab open, and keep the computer awake.</li>
+</ol>
+<p>To change the interval or message, press <strong>Stop</strong>, edit the settings, then press <strong>Start</strong> again.</p>
+<h3 id="example-30-minute-schedule">Example: 30-minute schedule</h3>
+<table><thead><tr><th>Time</th><th>Action</th></tr></thead><tbody>
+<tr><td>10:00 PM</td><td>You press Start.</td></tr>
+<tr><td>10:30 PM</td><td>First attempt; ChatGPT is idle, so MLoop tries to send.</td></tr>
+<tr><td>11:00 PM</td><td>ChatGPT is busy; MLoop skips this attempt.</td></tr>
+<tr><td>11:30 PM</td><td>ChatGPT is idle; MLoop tries again.</td></tr>
+<tr><td>12:00 AM onward</td><td>Repeats until stopped.</td></tr>
+</tbody></table>
+<p>Times are illustrative. Chrome scheduling and device activity can delay attempts. Missed busy intervals are not queued for immediate delivery.</p>
+<h3 id="example-follow-up-message">Example follow-up message</h3>
+<blockquote>Continue from where you stopped. Complete the remaining tasks without repeating completed work. If everything is complete or you need my approval, report that clearly and do not start unrelated work.</blockquote>
+<p>This prompt does not make MLoop stop automatically. Use a safe, bounded task and check progress periodically. Do not use it to approve sensitive actions unattended.</p>
+<h2 id="5-stop-the-extension">5. Stop the extension</h2>
+<p>Click the MLoop toolbar icon and press <strong>Stop</strong>. The badge changes to <strong>OFF</strong>. Closing the selected tab or navigating it to another conversation also stops the run. A browser restart does not resume an active run automatically. Only one conversation can be scheduled at a time.</p>
+<p>MLoop does not detect overall task completion. It can continue sending after the task is finished until you stop it. It cannot bypass ChatGPT rate limits or guarantee delivery, progress or completion.</p>
+<h2 id="6-troubleshooting">6. Troubleshooting</h2>
+<table><thead><tr><th>Problem / status</th><th>What to do</th></tr></thead><tbody>
+<tr><td>Load unpacked is missing</td><td>Enable Developer mode on <code>chrome://extensions</code>. Managed devices may restrict this.</td></tr>
+<tr><td>Manifest missing or unreadable</td><td>Extract the ZIP and choose the actual folder containing <code>manifest.json</code>.</td></tr>
+<tr><td>Open an existing ChatGPT conversation first</td><td>Send the first message manually or open a saved chat, then Start.</td></tr>
+<tr><td>Skipped: ChatGPT is responding</td><td>Wait for the response to finish. The next interval will attempt again.</td></tr>
+<tr><td>Skipped: unsent draft present / attachment present</td><td>Finish or remove the draft/attachment yourself if you no longer need it.</td></tr>
+<tr><td>Message box not found / Send button failed</td><td>Stop MLoop, refresh ChatGPT, check the composer, then retry with Send now. If a draft remains, inspect it before sending.</td></tr>
+<tr><td>Injection failed</td><td>Verify the tab is on <code>chatgpt.com</code>, MLoop is enabled, and site access is allowed. Refresh and retry.</td></tr>
+<tr><td>ON but nothing happens</td><td>Check Next attempt, Last attempt and the status message. Keep Chrome open, the computer awake and the target tab open.</td></tr>
+<tr><td>Sent: composer cleared</td><td>This is a local indication, not server confirmation. Verify the message actually appears in the conversation.</td></tr>
+<tr><td>ChatGPT usage limit reached</td><td>Stop MLoop and wait for your normal usage allowance. It cannot bypass limits.</td></tr>
+</tbody></table>
+<p>If the issue persists, share the MLoop version, Chrome version and a screenshot of the popup status at <a href="https://github.com/dramalpc/MLoop/issues">GitHub Issues</a>. Remove personal or confidential information from screenshots.</p>
+<h2 id="7-update-or-uninstall">7. Update or uninstall</h2>
+<p><strong>Update:</strong> Stop MLoop. Download and extract the latest ZIP to a separate permanent folder. In <code>chrome://extensions</code>, remove the old copy, then use <strong>Load unpacked</strong> on the new folder. Refresh ChatGPT and start a new run. Avoid keeping multiple copies active. Unpacked installations do not receive automatic GitHub updates.</p>
+<p><strong>Uninstall:</strong> Stop MLoop, open <code>chrome://extensions</code>, click <strong>Remove</strong> on the MLoop card and confirm. You can then delete the extracted folder.</p>
+<h2 id="8-privacy-and-permissions">8. Privacy and permissions</h2>
+<p>MLoop uses Chrome's alarms to schedule attempts, session storage for active-run settings and scripting access to interact with the selected ChatGPT tab. Its host permission is limited to <code>https://chatgpt.com/*</code>. The extension has no external backend, analytics or API key; it does not collect chat history. Messages you send are still processed by ChatGPT normally. The active schedule is stored locally for the current browser session.</p>
+<p>Busy-state and message-box detection depend on ChatGPT's website interface. Changes to that interface may cause missed or failed sends. Keep an eye on the status, and report problems rather than assuming a task has been completed.</p>
+<p>See the <a href="https://github.com/dramalpc/MLoop/blob/main/PRIVACY.md">privacy policy</a> for more details.</p>
+<h2 id="about-amalyze-digital">About Amalyze Digital</h2>
+<p><strong>Thoughtfully built. Purposefully designed.</strong></p>
+<p>An independent digital development brand focused on building practical, intuitive applications for productivity, education and everyday life.</p>
+<p>MLoop is an independent extension and is not affiliated with or endorsed by OpenAI or Google. The source is available under the <a href="https://github.com/dramalpc/MLoop/blob/main/LICENSE">MIT License</a>.</p>
+<p>© 2026 Amalyze Digital.</p></main><footer>MLoop · Amalyze Digital</footer></body></html>
