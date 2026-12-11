@@ -71,6 +71,20 @@ Times are illustrative. Chrome scheduling and device activity can delay attempts
 
 This prompt does not make MLoop stop automatically. Use a safe, bounded task and check progress periodically. Do not use it to approve sensitive actions unattended.
 
+
+## Project Automation (2.0.0 preview)
+
+Auto Continue remains available. Project Automation is opt-in and supports a bounded sequence of new chats within one selected project.
+
+1. Open your project home or project-scoped conversation in desktop Chrome. Copy the project home URL (format: `https://chatgpt.com/g/g-p-…/project`).
+2. Choose **Project Automation (preview)**. Paste the URL, enter your recovery prompt, interval and maximum new chats (1–20).
+3. The project must already have a durable checkpoint workflow. MLoop appends a unique handover protocol to prompts, asking the assistant to save and re-read a checkpoint before requesting a new chat.
+4. Confirm authorization and Start. On project home, the first recovery attempt is scheduled shortly afterward. In an existing scoped chat, the next interval or Send now (test) sends the follow-up if idle.
+5. A valid standalone handover marker opens a new tab at the same project home. After checking for an empty project composer, MLoop submits recovery once. It resumes only if the new project-scoped URL and rendered recovery message are verified. Old tabs remain open.
+6. Stop ends the run. Keep Chrome awake. Test on harmless data first.
+
+**Compatibility:** Project routes and composer selectors are undocumented UI assumptions. Generic `/c/…` URLs and unsupported layouts pause. Checkpoints, model choice and task completion are not independently verified. Assistant-reported markers are attestations. Do not use handovers to bypass usage limits. MLoop pauses on detected limits, blockers, unexpected dialogs and uncertain sends. No automated approvals. Browser restart stops the run. No new host permissions.
+
 ## 5. Stop the extension
 
 Click the MLoop toolbar icon and press **Stop**. The badge changes to **OFF**. Closing the selected tab or navigating it to another conversation also stops the run. A browser restart does not resume an active run automatically. Only one conversation can be scheduled at a time.
