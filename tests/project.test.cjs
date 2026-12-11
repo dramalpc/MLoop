@@ -1,0 +1,16 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const c={};vm.createContext(c);vm.runInContext(fs.readFileSync('project.js','utf8'),c);
+const h='https://chatgpt.com/g/g-p-demo/project';
+assert.equal(c.projectRoute(h).kind,'home');
+assert.equal(c.projectRoute('https://chatgpt.com/g/g-p-demo/c/abc').kind,'chat');
+assert.equal(c.projectRoute('https://chatgpt.com/c/abc'),null);
+assert.equal(c.projectRoute('https://evil.example/g/g-p-demo/project'),null);
+assert.equal(c.sameProject('https://chatgpt.com/g/g-p-other/c/abc',h),false);
+assert.equal(c.sameProject('https://chatgpt.com/g/g-p-demo/c/abc',h),true);
+assert.equal(c.markerFor('assistant','MLOOP_HANDOVER test','test'),'HANDOVER');
+assert.equal(c.markerFor('assistant','MLOOP_HANDOVER old','test'),null);
+assert.equal(c.markerFor('user','MLOOP_HANDOVER test','test'),null);
+assert.equal(c.markerFor('assistant','quoted MLOOP_HANDOVER test','test'),null);
+assert.equal(c.markerFor('assistant','MLOOP_BLOCKED test','test'),'BLOCKED');
+assert.equal(c.markerFor('assistant','MLOOP_DONE test','test'),'DONE');
+console.log('12 route and marker checks passed');
